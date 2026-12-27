@@ -2,8 +2,9 @@
 
 Koris Binary 1 payloads for Rust and the reference vectors for Kotlin/Native.
 msgtrans supplies framing, compression, request IDs and timeouts. Koris assigns
-the operation byte and encodes only the business payload. No runtime, Raft,
-protobuf or storage dependencies are needed by this crate.
+the operation byte and encodes only the business payload. The only direct dependencies
+are `base64`, `serde` and `serde_json`. The server-only `koris-proto` crate
+used by Raft is separate from this client protocol.
 
 See the [wire specification](SPEC.md), [field IDs](src/fields.rs) and
 [golden vectors](vectors.tsv). Run `cargo test --locked` for conformance and
