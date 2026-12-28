@@ -21,4 +21,4 @@
 - [ ] 发布上游提交后更新跨仓 Git 固定引用，复跑 Linux x64 原生 CI。
 
 - [x] 定义复用 Status 的可选维护订阅、单向通知与连接代次边界。Rust 服务端与 Kotlin/Native 实例联调。
-- [ ] Rust 客户端提供同等订阅与路由选择能力。
+- [x] Rust 客户端提供同等订阅与路由选择能力。见 koris-client tests/live.rs maintenance_routes，含断连、拒绝旧引用、Watch 补读和显式租约认领。
