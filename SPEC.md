@@ -42,3 +42,12 @@
 Rust 的 `Client::monitor_maintenance` 与 Kotlin 的 `monitorMaintenance` 共用上述二进制契约。订阅前已存在的收包循环负责处理通知，确认响应不得清除已收到的终态。无通知断开记为 Disconnected，已收到 Draining 的连接保持摘除。重新登记只使用新连接。调用方选择同一作用域和凭据的节点，拒绝重复成员及跨集群混用。只有连接仍可用且当前 Status 自报为 Leader 的成员可返回。发现预算只覆盖 Status，不能保证后续操作有多数派。旧引用收到终态后发起新业务调用返回 14。已发送写入发生超时须单独核对，不自动重放。
 
 msgtrans 533505f 在请求取消或超时后可能把失配 Response 和 OneWay 一起交给 ClientEvent::Message。二者都可携带 Status 的 biz_type。只能由精确的 DRAINING 载荷触发摘除。正常 Status 回包（含 header.member_id）和错误回包不得改变路由状态或关闭连接。其它非法载荷关闭该连接。复验时在真实响应抵达代理后取消请求，再放行迟到响应，验证后续 Status 正常。单独阻断维护通知直至 EOF，预期仅出现 Disconnected。
+
+### RP-14 • Binary 1 admission semantics
+
+For one direct write, status 8 plus exactly one of the following UTF-8 diagnostic tokens identifies refusal before submission to Raft. The tokens are reserved, case sensitive and never localized.
+
+- `proposal queue saturated` covers a full data queue or expired queue budget.
+- `request capacity exhausted` covers a full request gate before dispatch.
+
+Other status 8 responses include response encoding overflow and convey no proof about commit. Neither a deadline (4), unavailability (14), a disconnect, nor failure decoding a reply proves non-commit. Never infer safety by substring, or extend one attempt's refusal to a prior ambiguous attempt. Draining members retain status 14. The frame layout and code assignments are unchanged.
