@@ -3,6 +3,7 @@ name = "koris-protocol"
 description = "Binary protocol types and codecs for Koris over msgtrans."
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.88"
 license = "Apache-2.0"
 repository = "https://github.com/privchat/koris-protocol"
 
