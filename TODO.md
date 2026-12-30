@@ -18,7 +18,7 @@
 - KP-09 逐轮结果见 [Koris 对照实验](https://github.com/privchat/Koris/blob/main/docs/benchmarks/kp09.md)。吞吐和延迟数据用于记录，不能据此保证写入或尾延迟提升。
 - KP-10 历史标识由运维提供，服务端握手给出集群标识。切换历史需独立水位验证、授权和审计回调。Rust 和 Kotlin 本地缓存格式独立，不交换缓存文件。
 - [x] Linux ARM64 原生互通及 Release 长稳，21 组各 8 轮，覆盖历史、缓存和分配栈。Valgrind 4 组退出检查通过。
-- [ ] 发布上游提交后更新跨仓 Git 固定引用，复跑 Linux x64 原生 CI。
+- [x] 已发布 koris-protocol 0.1.0，Rust 消费端使用 crates.io 精确版本与校验和。Linux x64 运行 MSRV 和协议向量测试。
 
 - [x] 定义复用 Status 的可选维护订阅、单向通知与连接代次边界。Rust 服务端与 Kotlin/Native 实例联调。
 - [x] Rust 客户端提供同等订阅与路由选择能力。见 koris-client tests/live.rs maintenance_routes，含断连、拒绝旧引用、Watch 补读和显式租约认领。

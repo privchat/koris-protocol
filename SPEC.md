@@ -51,3 +51,5 @@ For one direct write, status 8 plus exactly one of the following UTF-8 diagnosti
 - `request capacity exhausted` covers a full request gate before dispatch.
 
 Other status 8 responses include response encoding overflow and convey no proof about commit. Neither a deadline (4), unavailability (14), a disconnect, nor failure decoding a reply proves non-commit. Never infer safety by substring, or extend one attempt's refusal to a prior ambiguous attempt. Draining members retain status 14. The frame layout and code assignments are unchanged.
+
+The published crate `koris-protocol = "=0.1.0"` implements Koris Binary 1. Consumers use the registry checksum in Cargo.lock. The crate version does not select the wire version.
